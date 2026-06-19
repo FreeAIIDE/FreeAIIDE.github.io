@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="FreeAI IDE is a local-first AI coding assistant for VS Code and future Code - OSS forks. It uses Ollama by default and keeps file access controlled."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title>FreeAI IDE</title>
+    <link rel="icon" href="assets/freeai-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="FreeAI IDE home">
+        <img src="assets/freeai-mark.svg" alt="" />
+        <span>FreeAI IDE</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/FreeAIIDE/FreeAIIDE">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Local-first AI coding assistant</p>
+          <h1 id="hero-title">FreeAI IDE</h1>
+          <p class="lead">
+            A VS Code extension that brings AI chat, workspace inspection, secure code search,
+            patch proposals, and user-approved edits into the editor.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="https://github.com/FreeAIIDE/FreeAIIDE">View repository</a>
+            <a class="button secondary" href="#quick-start">Quick start</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="FreeAI IDE interface preview">
+          <img src="assets/interface-preview.svg" alt="FreeAI IDE chat sidebar and code editor preview" />
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">What it does</p>
+          <h2>AI help with strict workspace boundaries</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>Chat inside the IDE</h3>
+            <p>Ask questions from a sidebar while FreeAI includes the active file, selection, nearby code, and diagnostics.</p>
+          </article>
+          <article>
+            <h3>Ollama by default</h3>
+            <p>Local models are the default path. OpenAI-compatible providers are optional and BYOK only.</p>
+          </article>
+          <article>
+            <h3>Controlled tools</h3>
+            <p>The agent can list files, read safe files, search code, and propose edits through a restricted tool layer.</p>
+          </article>
+          <article>
+            <h3>Approval workflow</h3>
+            <p>Edits are proposed first and applied only after the user approves them in the editor.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="security" class="section split">
+        <div>
+          <p class="eyebrow">Security model</p>
+          <h2>Designed to avoid silent access and silent changes</h2>
+          <p>
+            FreeAI IDE rejects path traversal, blocks sensitive files by default, excludes generated folders,
+            and stores cloud API keys only in VS Code SecretStorage.
+          </p>
+        </div>
+        <ul class="check-list">
+          <li>Workspace-relative paths only</li>
+          <li>Blocked files: .env, keys, credentials, secret files</li>
+          <li>Excluded folders: node_modules, .git, dist, build, coverage</li>
+          <li>No scraping or automation of AI web UIs</li>
+          <li>No telemetry by default</li>
+        </ul>
+      </section>
+
+      <section id="quick-start" class="section command-section">
+        <div class="section-heading">
+          <p class="eyebrow">Quick start</p>
+          <h2>Run it locally with Ollama</h2>
+        </div>
+        <div class="terminal" role="img" aria-label="Installation commands">
+          <code>brew install ollama</code>
+          <code>ollama serve</code>
+          <code>ollama pull qwen2.5-coder:7b</code>
+          <code>npm install</code>
+          <code>npm run compile</code>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section timeline">
+        <div class="section-heading">
+          <p class="eyebrow">Roadmap</p>
+          <h2>Extension first, standalone IDE later</h2>
+        </div>
+        <ol>
+          <li><span>1</span><strong>VS Code extension MVP</strong><p>Chat sidebar, Ollama streaming, context, secure tools, and patch approval.</p></li>
+          <li><span>2</span><strong>Provider and UX hardening</strong><p>Cloud warning, provider tests, security tests, and packaging polish.</p></li>
+          <li><span>3</span><strong>Future Code - OSS fork</strong><p>Bundle the extension into a rebranded standalone editor without Microsoft VS Code branding.</p></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <span>FreeAI IDE</span>
+      <a href="https://github.com/FreeAIIDE/FreeAIIDE">Source</a>
+      <a href="https://github.com/FreeAIIDE/FreeAIIDE.github.io">Website repo</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
